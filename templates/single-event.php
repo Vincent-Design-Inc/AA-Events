@@ -46,7 +46,12 @@ get_header(); ?>
 
                                 $list_id = 'aa-event-occurrence-list-' . (int) get_the_ID();
                                 ?>
-                                <div class="aa-event-occurrence-list" id="<?php echo esc_attr( $list_id ); ?>">
+                                <div
+                                    class="aa-event-occurrence-list"
+                                    id="<?php echo esc_attr( $list_id ); ?>"
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                >
                                 <?php
                                 foreach ( $summary['occurrences'] as $occurrence ) {
 									echo '<div class="aa-event-occurrence-item">';

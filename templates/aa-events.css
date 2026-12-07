@@ -539,3 +539,34 @@
 .aa-events-calendar-day-item-title {
 	font-weight: bold;
 }
+
+.aa-event-show-more {
+	background-color: transparent;
+	border-bottom: 2px solid transparent;
+	padding: 0.25rem 0 0.15rem 0;
+	border-radius: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	color: #005f73;
+	transition: opacity 150ms ease;
+
+	&:hover, &:focus-visible {
+		color: #9b2226;
+		border-bottom: 2px solid #9b2226;
+	}
+
+	&[aria-busy="true"] {
+		cursor: progress;
+		opacity: 0.6;
+	}
+
+	&[aria-disabled="true"] {
+		cursor: not-allowed;
+		opacity: 0.5;
+
+		&:hover {
+			color: #005f73;
+			border-bottom-color: transparent;
+		}
+	}
+}

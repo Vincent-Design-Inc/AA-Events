@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.8.5] - 2026-11-02
+
+- Updated "Show more" button for recurring event occurrences on single-event pages to be more accessible and retain focus on activation.
+
 ## [v1.8.0] - 2026-11-02
 
 - Add admin page

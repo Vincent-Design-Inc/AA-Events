@@ -26,7 +26,7 @@ $day_param   = 'aa_day';
  * @return mixed|null
  */
 $aa_events_query_value = static function ( $key, $filter, $options, $fallback = '' ) {
-	$raw = $_GET[ $key ] ?? null;
+	$raw = $_GET[ $key ] ?? null; // phpcs:ignore
 	if ( ! is_string( $raw ) || '' === $raw ) {
 		return null;
 	}
@@ -58,7 +58,16 @@ if ( false === $month_input || null === $month_input ) {
 			),
 		),
 		static function ( $raw ) {
-			$value = filter_var( $raw, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1, 'max_range' => 12 ) ) );
+			$value = filter_var(
+				$raw,
+				FILTER_VALIDATE_INT,
+				array(
+					'options' => array(
+						'min_range' => 1,
+						'max_range' => 12,
+					),
+				)
+			);
 			return false === $value ? null : $value;
 		}
 	);
@@ -87,7 +96,16 @@ if ( false === $month_input || null === $month_input ) {
 			),
 		),
 		static function ( $raw ) {
-			$value = filter_var( $raw, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1, 'max_range' => 12 ) ) );
+			$value = filter_var(
+				$raw,
+				FILTER_VALIDATE_INT,
+				array(
+					'options' => array(
+						'min_range' => 1,
+						'max_range' => 12,
+					),
+				)
+			);
 			return false === $value ? null : $value;
 		}
 	);
@@ -114,7 +132,16 @@ if ( false === $year_input || null === $year_input ) {
 			),
 		),
 		static function ( $raw ) {
-			$value = filter_var( $raw, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1970, 'max_range' => 2200 ) ) );
+			$value = filter_var(
+				$raw,
+				FILTER_VALIDATE_INT,
+				array(
+					'options' => array(
+						'min_range' => 1970,
+						'max_range' => 2200,
+					),
+				)
+			);
 			return false === $value ? null : $value;
 		}
 	);
@@ -143,7 +170,16 @@ if ( false === $year_input || null === $year_input ) {
 			),
 		),
 		static function ( $raw ) {
-			$value = filter_var( $raw, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1970, 'max_range' => 2200 ) ) );
+			$value = filter_var(
+				$raw,
+				FILTER_VALIDATE_INT,
+				array(
+					'options' => array(
+						'min_range' => 1970,
+						'max_range' => 2200,
+					),
+				)
+			);
 			return false === $value ? null : $value;
 		}
 	);
@@ -274,7 +310,8 @@ $calendar_url      = static function ( DateTimeImmutable $date ) use ( $calendar
 		$calendar_base_url
 	);
 };
-$day_url       = static function ( DateTimeImmutable $date ) use ( $calendar_base_url, $month_param, $year_param, $day_param ) {
+
+$day_url = static function ( DateTimeImmutable $date ) use ( $calendar_base_url, $month_param, $year_param, $day_param ) {
 	return add_query_arg(
 		array(
 			$day_param   => $date->format( 'Y-m-d' ),
@@ -304,9 +341,9 @@ $day_url       = static function ( DateTimeImmutable $date ) use ( $calendar_bas
 		<section class="aa-events-calendar-day-view" aria-labelledby="<?php echo esc_attr( $day_view_heading_id ); ?>" data-aa-events-day-view="<?php echo esc_attr( $day_input->format( 'Y-m-d' ) ); ?>">
 			<h2 id="<?php echo esc_attr( $day_view_heading_id ); ?>"><?php echo esc_html( $day_view_label ); ?></h2>
 			<nav class="aa-events-calendar-day-nav" aria-label="<?php echo esc_attr( __( 'Day navigation', 'aa-events' ) ); ?>">
-				<a class="aa-events-calendar-day-prev" href="<?php echo esc_url( $day_url( $day_view_prev ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Go to %s', 'aa-events' ), wp_date( 'l, F j, Y', $day_view_prev->getTimestamp(), $tz ) ) ); ?>" rel="prev">&laquo; <?php esc_html_e( 'Previous day', 'aa-events' ); ?></a>
+				<a class="aa-events-calendar-day-prev" href="<?php echo esc_url( $day_url( $day_view_prev ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Go to %s', 'aa-events' ), wp_date( 'l, F j, Y', $day_view_prev->getTimestamp(), $tz ) ) ); //phpcs:ignore ?>" rel="prev">&laquo; <?php esc_html_e( 'Previous day', 'aa-events' ); ?></a>
 				<a class="aa-events-calendar-day-back" href="<?php echo esc_url( $day_view_back_url ); ?>"><?php esc_html_e( 'Back to calendar', 'aa-events' ); ?></a>
-				<a class="aa-events-calendar-day-next" href="<?php echo esc_url( $day_url( $day_view_next ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Go to %s', 'aa-events' ), wp_date( 'l, F j, Y', $day_view_next->getTimestamp(), $tz ) ) ); ?>" rel="next"><?php esc_html_e( 'Next day', 'aa-events' ); ?> &raquo;</a>
+				<a class="aa-events-calendar-day-next" href="<?php echo esc_url( $day_url( $day_view_next ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Go to %s', 'aa-events' ), wp_date( 'l, F j, Y', $day_view_next->getTimestamp(), $tz ) ) ); // phpcs:ignore ?>" rel="next"><?php esc_html_e( 'Next day', 'aa-events' ); ?> &raquo;</a>
 			</nav>
 			<?php if ( $day_view_occurrences ) : ?>
 				<ol class="aa-events-calendar-day-list">
@@ -319,7 +356,7 @@ $day_url       = static function ( DateTimeImmutable $date ) use ( $calendar_bas
 			<?php endif; ?>
 		</section>
 	</div>
-<?php return; ?>
+	<?php return; ?>
 <?php endif; ?>
 
 <div class="aa-events-calendar-wrap container" data-aa-events-calendar>
@@ -373,7 +410,7 @@ $day_url       = static function ( DateTimeImmutable $date ) use ( $calendar_bas
 							<div class="<?php echo esc_attr( implode( ' ', $day_classes ) ); ?>" role="gridcell" aria-label="<?php echo esc_attr( wp_date( 'F j, Y', $day->getTimestamp(), $tz ) ); ?>">
 								<span class="day-number"><?php echo esc_html( wp_date( 'j', $day->getTimestamp(), $tz ) ); ?></span>
 						<?php
-						$day_visible_limit  = 3;
+						$day_visible_limit = 3;
 						$day_segment_total = count( $segments_by_column[ $day_column ] );
 						$day_segments      = array_slice( $segments_by_column[ $day_column ], 0, $day_visible_limit );
 						$day_overflow      = $day_segment_total - count( $day_segments );
@@ -411,7 +448,7 @@ $day_url       = static function ( DateTimeImmutable $date ) use ( $calendar_bas
 								$day_overflow
 							);
 							?>
-							<a class="aa-events-calendar-day-more-link" href="<?php echo esc_url( $day_url( $day ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'View all %1$d events on %2$s', 'aa-events' ), $day_overflow, wp_date( 'F j, Y', $day->getTimestamp(), $tz ) ) ); ?>" data-aa-events-day-more="<?php echo esc_attr( $day->format( 'Y-m-d' ) ); ?>"><?php echo esc_html( $day_link_label ); ?></a>
+							<a class="aa-events-calendar-day-more-link" href="<?php echo esc_url( $day_url( $day ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'View all %1$d events on %2$s', 'aa-events' ), $day_overflow, wp_date( 'F j, Y', $day->getTimestamp(), $tz ) ) ); // phpcs:ignore ?>" data-aa-events-day-more="<?php echo esc_attr( $day->format( 'Y-m-d' ) ); ?>"><?php echo esc_html( $day_link_label ); ?></a>
 						<?php endif; ?>
 							</div>
 					<?php endforeach; ?>

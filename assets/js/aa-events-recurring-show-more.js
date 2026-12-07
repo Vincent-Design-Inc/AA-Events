@@ -34,6 +34,22 @@
     target.appendChild(wrapper);
   }
 
+  function exhaustButton(button) {
+    // Use aria-disabled rather than the disabled attribute so the button
+    // remains focusable and the user's focus stays on the activated
+    // control instead of being dropped when the final batch loads.
+    button.setAttribute('aria-disabled', 'true');
+    button.setAttribute('aria-busy', 'false');
+    button.__aaEventsExhausted = true;
+
+    // Cache the original label once so successive calls are idempotent.
+    var original = button.__aaEventsOriginalLabel || button.innerHTML;
+    button.__aaEventsOriginalLabel = original;
+    var textOnly = original.replace(/<i[^>]*>[\s\S]*?<\/i>/gi, '').trim();
+    button.innerHTML = textOnly + ' — ' + 'all dates shown';
+    button.setAttribute('aria-label', textOnly + ' — all dates shown');
+  }
+
   function resolveTarget(button) {
     var target_selector = button.getAttribute('data-target');
     if (target_selector) {
@@ -80,12 +96,24 @@
       return;
     }
 
-    button.addEventListener('click', function () {
+    // Cache the button's visible label so we can replace it when the
+    // last batch of dates has been loaded.
+    button.__aaEventsOriginalLabel = button.innerHTML;
+
+    button.addEventListener('click', function (event) {
+      // Guard against double-clicks while a request is in flight and
+      // against clicks after all dates have been loaded. The button
+      // stays focusable in both states so focus is never dropped.
+      if (button.__aaEventsBusy || button.__aaEventsExhausted) {
+        event.preventDefault();
+        return;
+      }
+
       var offset = parseInt(button.getAttribute('data-offset') || '0', 10);
       var limit = parseInt(button.getAttribute('data-window') || '5', 10);
       var url = config.restUrl + '?offset=' + encodeURIComponent(offset) + '&limit=' + encodeURIComponent(limit);
 
-      button.disabled = true;
+      button.__aaEventsBusy = true;
       button.setAttribute('aria-busy', 'true');
 
       fetch(url, {
@@ -108,16 +136,18 @@
 
           if (payload && payload.has_more) {
             button.setAttribute('data-offset', String(payload.next_offset));
-            button.disabled = false;
+            button.__aaEventsBusy = false;
             button.removeAttribute('aria-busy');
           } else {
-            if (button.parentNode) {
-              button.parentNode.removeChild(button);
-            }
+            // Keep the button in the DOM and stop removing it so focus
+            // stays on the activated control. Mark it aria-disabled and
+            // update the label to communicate that no further dates
+            // are available.
+            exhaustButton(button);
           }
         })
         .catch(function () {
-          button.disabled = false;
+          button.__aaEventsBusy = false;
           button.removeAttribute('aria-busy');
         });
     });
