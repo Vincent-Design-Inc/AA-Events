@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.8.6] - 2026-12-07
+
+- Moved ARIA region to a dedicated container for improved accessibility.
+
 ## [v1.8.5] - 2026-11-02
 
 - Updated "Show more" button for recurring event occurrences on single-event pages to be more accessible and retain focus on activation.

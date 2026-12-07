@@ -34,6 +34,20 @@
     target.appendChild(wrapper);
   }
 
+  function resolveStatus() {
+    return document.getElementById('aa-event-occurrence-status');
+  }
+
+  function announceDatesLoaded(status, count) {
+    // Polite live regions only re-announce when the text content actually
+    // changes, so we always assign a new string even when the count
+    // matches the previous announcement.
+    var message = count === 1
+      ? '1 more date added'
+      : count + ' more dates added';
+    status.textContent = message;
+  }
+
   function exhaustButton(button) {
     // Use aria-disabled rather than the disabled attribute so the button
     // remains focusable and the user's focus stays on the activated
@@ -129,9 +143,14 @@
         .then(function (payload) {
           var items = payload && payload.items ? payload.items : [];
           var index;
+          var status = resolveStatus();
 
           for (index = 0; index < items.length; index += 1) {
             appendItem(target, items[index].markup);
+          }
+
+          if (items.length > 0 && status) {
+            announceDatesLoaded(status, items.length);
           }
 
           if (payload && payload.has_more) {
