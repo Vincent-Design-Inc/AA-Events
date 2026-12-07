@@ -78,6 +78,13 @@ get_header(); ?>
                                             echo esc_html( sprintf( __( 'Show next %d', 'aa-events' ), $summary['window'] ) );
                                             ?>
                                         </button>
+                                        <div
+                                            id="aa-event-occurrence-status"
+                                            class="aa-event-show-more-status sr-only"
+                                            role="status"
+                                            aria-live="polite"
+                                            aria-atomic="true"
+                                        ></div>
                                     </div>
                                     <?php
                                 }
