@@ -1,10 +1,14 @@
 # Changelog
 
+## [v1.8.7] - 2026-12-08
+
+- Improved live region behavior to clear the message before inserting new content, ensuring repeated announcements are read out correctly.
+
 ## [v1.8.6] - 2026-12-07
 
 - Moved ARIA region to a dedicated container for improved accessibility.
 
-## [v1.8.5] - 2026-11-02
+## [v1.8.5] - 2026-12-07
 
 - Updated "Show more" button for recurring event occurrences on single-event pages to be more accessible and retain focus on activation.
 
