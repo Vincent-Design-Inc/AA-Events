@@ -40,12 +40,16 @@
 
   function announceDatesLoaded(status, count) {
     // Polite live regions only re-announce when the text content actually
-    // changes, so we always assign a new string even when the count
-    // matches the previous announcement.
+    // changes. Clearing the region first and reinserting the message after a
+    // short delay guarantees the announcement fires on every click, even when
+    // the same number of dates are added each time.
     var message = count === 1
       ? '1 more date added'
       : count + ' more dates added';
-    status.textContent = message;
+    status.textContent = '';
+    setTimeout(function () {
+      status.textContent = message;
+    }, 50);
   }
 
   function exhaustButton(button) {

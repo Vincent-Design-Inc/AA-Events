@@ -160,6 +160,28 @@ function aa_events_calendar_links( array $data ) {
 }
 
 /**
+ * Format an occurrence as a date-only label (no times, no "all day" suffix).
+ *
+ * Used by screen-reader output where the full time range would make labels
+ * excessively long; the visible time already appears immediately above each
+ * occurrence in the single-event template.
+ *
+ * @param array $occurrence Normalized occurrence.
+ * @return string
+ */
+function aa_events_format_occurrence_date( array $occurrence ) {
+	$timezone    = wp_timezone();
+	$start       = aa_events_occurrence_start( $occurrence );
+	$end         = aa_events_occurrence_end( $occurrence );
+	$date_format = function_exists( 'aa_events_get_date_format' ) ? aa_events_get_date_format() : 'F j, Y';
+	$start_label = wp_date( $date_format, $start->getTimestamp(), $timezone );
+	if ( $occurrence['start_date'] === $occurrence['end_date'] ) {
+		return $start_label;
+	}
+	return $start_label . '–' . wp_date( $date_format, $end->getTimestamp(), $timezone );
+}
+
+/**
  * Render a single-event date with calendar choices, including paginated dates.
  *
  * @param array $occurrence Normalized occurrence.
@@ -183,7 +205,9 @@ function aa_events_single_occurrence_markup( array $occurrence ) {
 	);
 	$markup .= '<details class="aa-event-add-to-calendar"><summary>'
 		. esc_html( __( 'Add to calendar', 'aa-events' ) )
-		. '<span class="screen-reader-text">: ' . esc_html( aa_events_format_occurrence( $occurrence ) ) . '</span></summary>';
+		. '<span class="screen-reader-text">: ' . esc_html( aa_events_format_occurrence_date( $occurrence ) ) . '</span>'
+		. '<span class="aa-event-add-to-calendar-icon" aria-hidden="true">+</span>'
+		. '</summary>';
 	if ( $data['notice'] ) {
 		$markup .= '<p class="aa-event-calendar-notice">' . esc_html( $data['notice'] ) . '</p>';
 	}

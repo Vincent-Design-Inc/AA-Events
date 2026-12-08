@@ -473,43 +473,23 @@ function aa_events_format_occurrence( array $occurrence ) {
 /**
  * Render safe, accessible time markup for one normalized occurrence.
  *
- * Points return one visible <time>. Ranges return an aria-hidden visible
- * formatted label plus a screen-reader-only, localized pair of endpoint
- * <time> elements. Each endpoint is date-only unless that endpoint has an
- * explicit time; all returned dynamic text and attributes are escaped.
+ * Points return one visible <time>. Ranges return a single visible <time>
+ * whose text covers the start and end and whose datetime points at the
+ * start; no separate screen-reader-only fallback is emitted. The visible
+ * text is the same concise "March 15, 2025, 9:00 AM–10:00 AM" format a
+ * sighted user reads, so the screen reader experience stays in sync.
  *
  * @param array $occurrence Normalized occurrence from aa_events_get_occurrences().
  * @return string Escaped HTML safe to print directly.
  */
 function aa_events_occurrence_time_markup( array $occurrence ) {
 	$start          = aa_events_occurrence_start( $occurrence );
-	$end            = aa_events_occurrence_end( $occurrence );
 	$all_day        = ! empty( $occurrence['all_day'] );
 	$has_start_time = ! $all_day && ! empty( $occurrence['start_time'] );
-	$has_end_time   = ! $all_day && ! empty( $occurrence['end_time'] );
-	$is_range       = $occurrence['start_date'] !== $occurrence['end_date'] || $has_end_time;
 	$visible        = esc_html( aa_events_format_occurrence( $occurrence ) );
 	$start_value    = $has_start_time ? $start->format( DATE_W3C ) : $occurrence['start_date'];
 
-	if ( ! $is_range ) {
-		return '<time datetime="' . esc_attr( $start_value ) . '">' . $visible . '</time>';
-	}
-
-	$end_value   = $has_end_time ? $end->format( DATE_W3C ) : $occurrence['end_date'];
-	$date_format = function_exists( 'aa_events_get_date_format' ) ? aa_events_get_date_format() : 'F j, Y';
-	$time_format = function_exists( 'aa_events_get_time_format' ) ? aa_events_get_time_format() : 'g:i A';
-
-	$start_format = $has_start_time ? $date_format . ', ' . $time_format : $date_format;
-	$end_format   = $has_end_time ? $date_format . ', ' . $time_format : $date_format;
-
-	$start_label = wp_date( $start_format, $start->getTimestamp(), wp_timezone() );
-	$end_label   = wp_date( $end_format, $end->getTimestamp(), wp_timezone() );
-
-	return '<span aria-hidden="true">' . $visible . '</span>'
-		. '<span class="screen-reader-text">' . esc_html( __( 'Starts:', 'aa-events' ) )
-		. ' <time datetime="' . esc_attr( $start_value ) . '">' . esc_html( $start_label ) . '</time>. '
-		. esc_html( __( 'Ends:', 'aa-events' ) )
-		. ' <time datetime="' . esc_attr( $end_value ) . '">' . esc_html( $end_label ) . '</time>.</span>';
+	return '<time datetime="' . esc_attr( $start_value ) . '">' . $visible . '</time>';
 }
 
 /**
