@@ -38,14 +38,33 @@
     return document.getElementById('aa-event-occurrence-status');
   }
 
-  function announceDatesLoaded(status, count) {
+  function numberWord(n) {
+    var ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+    var teens = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+    var tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+    if (n < 10) {
+      return ones[n];
+    }
+    if (n < 20) {
+      return teens[n - 10];
+    }
+    var t = Math.floor(n / 10);
+    var u = n % 10;
+    return tens[t] + (u ? '-' + ones[u] : '');
+  }
+
+  function announceDatesLoaded(status, offset, count) {
     // Polite live regions only re-announce when the text content actually
     // changes. Clearing the region first and reinserting the message after a
     // short delay guarantees the announcement fires on every click, even when
-    // the same number of dates are added each time.
+    // the same range of dates are added each time. The message announces the
+    // 1-based range of positions in the full list so the user knows exactly
+    // which dates they are now seeing.
+    var start = offset + 1;
+    var end = offset + count;
     var message = count === 1
-      ? '1 more date added'
-      : count + ' more dates added';
+      ? 'Date ' + numberWord(start) + ' added'
+      : 'Dates ' + numberWord(start) + ' through ' + numberWord(end) + ' added';
     status.textContent = '';
     setTimeout(function () {
       status.textContent = message;
@@ -154,7 +173,7 @@
           }
 
           if (items.length > 0 && status) {
-            announceDatesLoaded(status, items.length);
+            announceDatesLoaded(status, offset, items.length);
           }
 
           if (payload && payload.has_more) {
