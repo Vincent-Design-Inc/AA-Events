@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.8.8] - 2026-12-09
+
+- Updated announcements to include the 1-based range of newly loaded dates for better context.
+
 ## [v1.8.7] - 2026-12-08
 
 - Improved live region behavior to clear the message before inserting new content, ensuring repeated announcements are read out correctly.
