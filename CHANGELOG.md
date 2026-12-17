@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.8.9] - 2026-12-09
+
+- Fixed all-day recurring event dates that span the same year so the year appears once at the end of the range instead of on both endpoints (e.g. "March 6 – 7, 2027" instead of "March 6, 2027 – 7, 2027").
+
 ## [v1.8.8] - 2026-12-09
 
 - Updated announcements to include the 1-based range of newly loaded dates for better context.

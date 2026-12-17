@@ -442,10 +442,14 @@ function aa_events_format_occurrence( array $occurrence ) {
 	if ( ! empty( $occurrence['all_day'] ) ) {
 		if ( $same_day ) {
 			$label = wp_date( $date_format, $start->getTimestamp(), $timezone );
-		} elseif ( $start->format( 'Y-m' ) === $end->format( 'Y-m' ) ) {
-			$label = wp_date( $date_format, $start->getTimestamp(), $timezone ) . '–' . wp_date( 'j, Y', $end->getTimestamp(), $timezone );
 		} elseif ( $start->format( 'Y' ) === $end->format( 'Y' ) ) {
-			$label = wp_date( $date_format, $start->getTimestamp(), $timezone ) . '–' . wp_date( $date_format, $end->getTimestamp(), $timezone );
+			// Same year: drop the year from both endpoints and append it once
+			// so it doesn't read like a typo (e.g. "March 6, 2027 – 7, 2027").
+			$start_label = wp_date( 'F j', $start->getTimestamp(), $timezone );
+			$end_label   = $start->format( 'Y-m' ) === $end->format( 'Y-m' )
+				? wp_date( 'j', $end->getTimestamp(), $timezone )
+				: wp_date( 'F j', $end->getTimestamp(), $timezone );
+			$label       = $start_label . '–' . $end_label . ', ' . $start->format( 'Y' );
 		} else {
 			$label = wp_date( $date_format, $start->getTimestamp(), $timezone ) . '–' . wp_date( $date_format, $end->getTimestamp(), $timezone );
 		}
